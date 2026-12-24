@@ -1,41 +1,56 @@
 
-import { useState } from 'react'
+import { Routes, Route, Navigate } from 'react-router'
+
+import MainLayout from './layouts/MainLayout'
+
+import DashboardPage from './pages/DashboardPage'
+import TicketListPage from './pages/TicketListPage'
+import TicketCreatePage from './pages/TicketCreatePage'
+import TicketDetailPage from './pages/TicketDetailPage'
+import NotFoundPage from './pages/NotFoundPage'
+
 import './App.css'
 
 function App() {
 
-  const [count, setCount] = useState(0)
-
-  function handleClick() {
-    setCount(count + 1)
-  }
-
   return (
-    <div className="app">
+    <Routes>
 
-      <h1>IT Help Desk</h1>
+      <Route element={<MainLayout />}>
 
-      <p className="subtitle">
-        IT 문의·장애 관리 시스템
-      </p>
+        <Route
+          index
+          element={<Navigate to="/dashboard" replace />}
+        />
 
-      <div className="test-card">
+        <Route
+          path="/dashboard"
+          element={<DashboardPage />}
+        />
 
-        <h2>React 동작 테스트</h2>
+        <Route
+          path="/tickets"
+          element={<TicketListPage />}
+        />
 
-        <p>현재 클릭 횟수: {count}</p>
+        <Route
+          path="/tickets/create"
+          element={<TicketCreatePage />}
+        />
 
-        <button onClick={handleClick}>
-          클릭 테스트
-        </button>
+        <Route
+          path="/tickets/:id"
+          element={<TicketDetailPage />}
+        />
 
-        <button onClick={() => setCount(0)}>
-          초기화
-        </button>
+        <Route
+          path="*"
+          element={<NotFoundPage />}
+        />
 
-      </div>
+      </Route>
 
-    </div>
+    </Routes>
   )
 }
 
